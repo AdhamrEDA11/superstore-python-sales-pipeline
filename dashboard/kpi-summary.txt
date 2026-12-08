@@ -1,0 +1,14 @@
+============================================================
+AUTOMATED KPI SUMMARY REPORT — SUPERSTORE 2019
+============================================================
+
+Total Sales: 1,401,969.37
+Total Profit: 160,583.73
+Total Orders: 5009
+Overall Profit Margin (%): 11.45
+Average Discount: 0.14
+Average Shipping Duration (days): 3.96
+Top Performing Category (by Sales): Office Supplies
+Top Performing Region (by Sales): West
+Most Profitable Sub-Category: Paper
+Least Profitable Sub-Category: Tables
