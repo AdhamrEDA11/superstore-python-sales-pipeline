@@ -1,10 +1,14 @@
-[![The cover of the Superstore sales analysis case study](images/00-cover.png)](docs/case-study.pdf)
+[![The cover of the Superstore Analysis & Design document](images/00-analysis-and-design.png)](docs/analysis-and-design.pdf)
 
-**[Read the case study (PDF)](docs/case-study.pdf)** · 12 pages, with the pipeline, the numbers and the limits
+**[Read the Analysis & Design document (PDF)](docs/analysis-and-design.pdf)** · 34 pages, with the analysis, the design of the pipeline and the dashboard, and how each figure was validated
 
 # Superstore sales analysis
 
 9,994 retail order lines analysed in Python as six small classes rather than one long script: a loader, a cleaning pipeline, a feature-engineering step, an EDA helper, a KPI report generator and a memory optimiser. It runs end to end, writes a cleaned dataset and a text KPI report, and saves nine charts. An Excel dashboard over the same rows sits alongside it, with four slicers, twelve pivot tables and six charts.
+
+[![The cover of the Superstore sales analysis case study](images/00-cover.png)](docs/case-study.pdf)
+
+**[Read the case study (PDF)](docs/case-study.pdf)** · 12 pages, with the pipeline, the numbers and the limits
 
 ## At a glance
 
@@ -23,6 +27,8 @@
 
 ```
 README.md                                this file
+images/00-analysis-and-design.png        the cover of the Analysis & Design document
+docs/analysis-and-design.pdf             the Analysis & Design document, 34 pages
 images/00-cover.png                      the cover of the case study
 notebook/superstore_pipeline.ipynb       the pipeline, 43 cells, outputs saved
 data/Sample - Superstore 2019.xls        the source workbook, sheets Orders, People and Returns
