@@ -1,15 +1,12 @@
-# Superstore sales analysis · an object-oriented Python pipeline and an Excel dashboard
+[![The cover of the Superstore sales analysis case study](images/00-cover.png)](docs/case-study.pdf)
 
-![The Excel dashboard](images/10-excel-dashboard.png)
+**[Read the case study (PDF)](docs/case-study.pdf)** · 12 pages, with the pipeline, the numbers and the limits
 
-An analysis of 9,994 retail order lines in Python, built as a set of small classes rather than a
-long script: a loader, a cleaning pipeline, a feature-engineering step, an EDA helper, a KPI
-report generator and a memory optimiser. It runs end to end, writes a cleaned dataset and a text
-KPI report, and saves nine charts. An Excel dashboard over the same rows sits alongside it, with
-four slicers, twelve pivot tables and six charts.
+# Superstore sales analysis
 
-The source file is the Superstore extract: 9,994 lines, 5,009 orders, 793 customers and 1,862
-products, ordered between 3 January 2016 and 30 December 2019.
+9,994 retail order lines analysed in Python as six small classes rather than one long script: a loader, a cleaning pipeline, a feature-engineering step, an EDA helper, a KPI report generator and a memory optimiser. It runs end to end, writes a cleaned dataset and a text KPI report, and saves nine charts. An Excel dashboard over the same rows sits alongside it, with four slicers, twelve pivot tables and six charts.
+
+## At a glance
 
 | | |
 | --- | --- |
@@ -22,14 +19,11 @@ products, ordered between 3 January 2016 and 30 December 2019.
 | **Profit in the cleaned export** | $160,583.73, a margin of 11.45% |
 | **Written in** | Python 3 (pandas, NumPy, Matplotlib, Seaborn, SciPy), plus an Excel workbook |
 
-Both sets of totals are real and they answer different questions. The source file is the raw
-extract. The cleaned export is what the pipeline produces after its outlier step, which caps
-values per line. The section below says exactly what that step does.
-
 ## What is in this repository
 
 ```
 README.md                                this file
+images/00-cover.png                      the cover of the case study
 notebook/superstore_pipeline.ipynb       the pipeline, 43 cells, outputs saved
 data/Sample - Superstore 2019.xls        the source workbook, sheets Orders, People and Returns
 data/cleaned_superstore_data.csv         the export the notebook writes, 9,994 rows, 24 columns
@@ -48,11 +42,19 @@ images/10-excel-dashboard.png            the dashboard as it opens
 docs/case-study.pdf                      the written case study, 12 pages
 ```
 
-Two edits were made to the notebook for publication: the title cell now names the project instead
-of carrying an internal label, and the data path is relative so the notebook runs from the
-repository root. The analysis code and every saved output are as they were run.
+Two edits were made to the notebook for publication: the title cell now names the project instead of carrying an internal label, and the data path is relative so the notebook runs from the repository root. The analysis code and every saved output are as they were run.
 
-## The pipeline
+## The question
+
+What is in these 9,994 order lines, and what does the cleaning step cost? Both sets of totals in this repository are real and they answer different questions: the source file is the raw extract, and the cleaned export is what the pipeline produces after its outlier step. The section on the pipeline says exactly what that step does, so every figure here can be traced to the sheet it came from or the step that changed it.
+
+## The data
+
+The source file is the Superstore extract: 9,994 lines, 5,009 orders, 793 customers and 1,862 products, ordered between 3 January 2016 and 30 December 2019. It arrives as `data/Sample - Superstore 2019.xls`, with the sheets Orders, People and Returns.
+
+## How it is built
+
+### The pipeline
 
 | Class | What it does |
 | --- | --- |
@@ -65,11 +67,9 @@ repository root. The analysis code and every saved output are as they were run.
 
 Every method wraps its work in `try`/`except` and raises a named error rather than failing silently.
 
-## What the cleaning step does, and what the cap costs
+### What the cleaning step does, and what the cap costs
 
-The cleaning report from the run: 11 missing values filled, 0 duplicate rows, and outliers counted
-at 1,167 lines for Sales, 1,881 for Profit, 856 for Discount and 170 for Quantity. The method is
-`cap`, so those values are clipped to the IQR bounds instead of being dropped:
+The cleaning report from the run: 11 missing values filled, 0 duplicate rows, and outliers counted at 1,167 lines for Sales, 1,881 for Profit, 856 for Discount and 170 for Quantity. The method is `cap`, so those values are clipped to the IQR bounds instead of being dropped:
 
 | Column | Q1 | Q3 | Lower bound | Upper bound | Lines clipped |
 | --- | --- | --- | --- | --- | --- |
@@ -78,71 +78,42 @@ at 1,167 lines for Sales, 1,881 for Profit, 856 for Discount and 170 for Quantit
 | Discount | 0.00 | 0.20 | -0.30 | 0.50 | 856 |
 | Quantity | 2 | 5 | -2.50 | 9.50 | 170 |
 
-That step is why the export shows $1,401,969.37 of sales rather than $2,297,200.86: 1,167 lines are
-cut down to $498.93 and the difference is $895,231.49, 39% of the raw revenue. It is also why the
-histogram, the boxplot and the scatter plot have a hard edge at $498.93 of sales and at $70.82 and
--$39.72 of profit. That edge is the cap, not a plotting fault. Every chart and every KPI the
-notebook prints is computed on the capped data; the raw totals above are computed from the source
-sheet.
+That step is why the export shows $1,401,969.37 of sales rather than $2,297,200.86: 1,167 lines are cut down to $498.93 and the difference is $895,231.49, 39% of the raw revenue. It is also why the histogram, the boxplot and the scatter plot have a hard edge at $498.93 of sales and at $70.82 and -$39.72 of profit. That edge is the cap, not a plotting fault. Every chart and every KPI the notebook prints is computed on the capped data; the raw totals above are computed from the source sheet.
 
-## What the data shows
+### The Excel dashboard
 
-These figures are computed from the source `Orders` sheet, so they describe the retail data rather
-than the capped export.
+The workbook opens on a dashboard with three cards (Sum of Sales $2,297,200.86, Sum of Profit $286,397.02, Count of Order 9,994), four slicers (year, region, category, ship mode) and six charts: profit by category, profit by region, profit against loss as a doughnut, average profit by discount band, a profit bar by year, and profit and loss counts by region. The cards read the uncapped data and match the source file to the cent.
 
-**Technology earns the most and Furniture barely earns anything.** Technology is $836,154.03 of
-sales (36.4%) at a 17.40% margin, Office Supplies $719,047.03 (31.3%) at 17.04%, and Furniture
-$741,999.80 (32.3%) at 2.49%.
+## What the numbers show
 
-**Two sub-categories lose money and five carry the profit.** Tables lose $17,725.48, Bookcases
-$3,472.56 and Supplies $1,189.10. The earners are Copiers ($55,617.82), Phones ($44,515.73),
-Accessories ($41,936.64), Paper ($34,053.57) and Binders ($30,221.76).
+These figures are computed from the source `Orders` sheet, so they describe the retail data rather than the capped export.
 
-**Discount is the clearest driver of loss.** Average profit per line falls from $66.90 at no
-discount and $96.06 at up to 10%, to $24.74 at 10 to 20%, then below zero: -$45.68 at 20 to 30%,
--$109.22 at 30 to 40% and -$298.70 at 40 to 50%. 1,871 of the 9,994 lines (18.7%) carry negative
-profit.
+**Technology earns the most and Furniture barely earns anything.** Technology is $836,154.03 of sales (36.4%) at a 17.40% margin, Office Supplies $719,047.03 (31.3%) at 17.04%, and Furniture $741,999.80 (32.3%) at 2.49%.
 
-**West is the strongest region and Central the weakest.** West is $725,457.82 at a 14.94% margin,
-East $678,781.24 at 13.48%, South $391,721.90 at 11.93% and Central $501,239.89 at 7.92%.
+**Two sub-categories lose money and five carry the profit.** Tables lose $17,725.48, Bookcases $3,472.56 and Supplies $1,189.10. The earners are Copiers ($55,617.82), Phones ($44,515.73), Accessories ($41,936.64), Paper ($34,053.57) and Binders ($30,221.76).
 
-**Sales grow, margin does not.** 2016 was $484,247.50 of sales at a 10.23% margin, 2017
-$470,532.51 at 13.10%, 2018 $609,205.60 at 13.43% and 2019 $733,215.26 at 12.74%.
+**Discount is the clearest driver of loss.** Average profit per line falls from $66.90 at no discount and $96.06 at up to 10%, to $24.74 at 10 to 20%, then below zero: -$45.68 at 20 to 30%, -$109.22 at 30 to 40% and -$298.70 at 40 to 50%. 1,871 of the 9,994 lines (18.7%) carry negative profit.
 
-**Home Office is the smallest segment and the most profitable.** Consumer is $1,161,401.34 at
-11.55%, Corporate $706,146.37 at 13.03% and Home Office $429,653.15 at 14.03%.
+**West is the strongest region and Central the weakest.** West is $725,457.82 at a 14.94% margin, East $678,781.24 at 13.48%, South $391,721.90 at 11.93% and Central $501,239.89 at 7.92%.
 
-## The Excel dashboard
+**Sales grow, margin does not.** 2016 was $484,247.50 of sales at a 10.23% margin, 2017 $470,532.51 at 13.10%, 2018 $609,205.60 at 13.43% and 2019 $733,215.26 at 12.74%.
 
-The workbook opens on a dashboard with three cards (Sum of Sales $2,297,200.86, Sum of Profit
-$286,397.02, Count of Order 9,994), four slicers (year, region, category, ship mode) and six
-charts: profit by category, profit by region, profit against loss as a doughnut, average profit by
-discount band, a profit bar by year, and profit and loss counts by region. The cards read the
-uncapped data and match the source file to the cent.
+**Home Office is the smallest segment and the most profitable.** Consumer is $1,161,401.34 at 11.55%, Corporate $706,146.37 at 13.03% and Home Office $429,653.15 at 14.03%.
 
-One known issue, stated plainly: the workbook's date columns do not match the source file. All
-9,994 rows differ. The workbook spans 2014-01-02 to 2019-07-10 against the file's 2016-01-03 to
-2019-12-30, and 1,159 rows record a ship date earlier than their order date. The cause is not
-established: swapping day and month on the rows sampled would not move a year, and repairing it
-by refreshing the pivots would need Excel to recalculate, which would produce a rebuilt workbook
-rather than the one that was made. The year slicer and the profit-by-year chart are therefore
-unreliable. The money, quantity, customer, product, category, sub-category, region and ship mode
-columns match the source on all 9,994 rows, so the values behind the cards and the category,
-region and discount charts match the file when those charts are unfiltered; the dashboard
-screenshot in `images/` shows the slice the year slicer selects. The workbook is published as it
-is with this note.
+## Reproducing it
 
-## Running it
+The notebook expects the workbook at `data/Sample - Superstore 2019.xls` and reads its `Orders` sheet. It creates `exports/` and `exports/visuals/` beside itself and writes the cleaned CSV, the KPI report and the nine charts there. `xlrd` is needed to read the `.xls` format, and SciPy for the skewness and kurtosis step. The dashboard is a separate artifact: open `dashboard/dashboard.xlsx` in Excel and use the slicers.
 
-The notebook expects the workbook at `data/Sample - Superstore 2019.xls` and reads its `Orders`
-sheet. It creates `exports/` and `exports/visuals/` beside itself and writes the cleaned CSV, the
-KPI report and the nine charts there. `xlrd` is needed to read the `.xls` format, and SciPy for the
-skewness and kurtosis step. The dashboard is a separate artifact: open `dashboard/dashboard.xlsx`
-in Excel and use the slicers.
+## Limitations
+
+- **The workbook's dates do not match the source file.** All 9,994 rows differ. The workbook spans 2014-01-02 to 2019-07-10 against the file's 2016-01-03 to 2019-12-30, and 1,159 rows record a ship date earlier than their order date. The cause is not established: swapping day and month on the rows sampled would not move a year, and repairing it by refreshing the pivots would need Excel to recalculate, which would produce a rebuilt workbook rather than the one that was made. The year slicer and the profit-by-year chart are therefore unreliable. The money, quantity, customer, product, category, sub-category, region and ship mode columns match the source on all 9,994 rows, so the values behind the cards and the category, region and discount charts match the file when those charts are unfiltered; the dashboard screenshot in `images/` shows the slice the year slicer selects. The workbook is published as it is with this note.
+- **The cap moves the totals.** The cleaned export is 39% below the source file on sales, by design, and the charts carry the cap's hard edge at $498.93.
+- **Nothing refreshes automatically.** The export, the KPI report and the nine charts are the saved outputs of the run recorded in the notebook, and nothing in the repository reruns it.
 
 ## Where the numbers come from
 
-Every figure in this file is either printed by the notebook in its saved outputs, written into
-`dashboard/kpi-summary.txt`, read from the workbook's pivot tables, or computed from
-`data/Sample - Superstore 2019.xls` with the same grouping. The case study marks which is which on
-each page.
+Every figure in this file is either printed by the notebook in its saved outputs, written into `dashboard/kpi-summary.txt`, read from the workbook's pivot tables, or computed from `data/Sample - Superstore 2019.xls` with the same grouping. The case study marks which is which on each page.
+
+---
+
+Adham Reda · data analyst · Python, pandas, Matplotlib, Excel
