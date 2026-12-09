@@ -52,6 +52,10 @@ What is in these 9,994 order lines, and what does the cleaning step cost? Both s
 
 The source file is the Superstore extract: 9,994 lines, 5,009 orders, 793 customers and 1,862 products, ordered between 3 January 2016 and 30 December 2019. It arrives as `data/Sample - Superstore 2019.xls`, with the sheets Orders, People and Returns.
 
+The workbook is the Sample - Superstore dataset, from the Kaggle upload by Vivek Chowdhury (https://www.kaggle.com/datasets/vivek468/superstore-dataset-final), which credits a Tableau community page as its upstream source. The published dataset has the same 9,994 rows with order dates from 3 January 2014 to 30 December 2017; the dates in this file run two years later, so they are shifted and the years here are not those of the original. It is not the author's own data.
+
+Licence: the Kaggle page marks the dataset "Other (specified in description)" and the description does not grant a clear right to redistribute it. The file is included here as the working copy of this project. Anyone reusing it should confirm the terms themselves.
+
 ## How it is built
 
 ### The pipeline
@@ -90,7 +94,7 @@ These figures are computed from the source `Orders` sheet, so they describe the 
 
 **Technology earns the most and Furniture barely earns anything.** Technology is $836,154.03 of sales (36.4%) at a 17.40% margin, Office Supplies $719,047.03 (31.3%) at 17.04%, and Furniture $741,999.80 (32.3%) at 2.49%.
 
-**Two sub-categories lose money and five carry the profit.** Tables lose $17,725.48, Bookcases $3,472.56 and Supplies $1,189.10. The earners are Copiers ($55,617.82), Phones ($44,515.73), Accessories ($41,936.64), Paper ($34,053.57) and Binders ($30,221.76).
+**Three sub-categories lose money and five carry the profit.** Tables lose $17,725.48, Bookcases $3,472.56 and Supplies $1,189.10. The earners are Copiers ($55,617.82), Phones ($44,515.73), Accessories ($41,936.64), Paper ($34,053.57) and Binders ($30,221.76).
 
 **Discount is the clearest driver of loss.** Average profit per line falls from $66.90 at no discount and $96.06 at up to 10%, to $24.74 at 10 to 20%, then below zero: -$45.68 at 20 to 30%, -$109.22 at 30 to 40% and -$298.70 at 40 to 50%. 1,871 of the 9,994 lines (18.7%) carry negative profit.
 
