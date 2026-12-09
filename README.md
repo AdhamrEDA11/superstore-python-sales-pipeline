@@ -120,7 +120,7 @@ pip install -r requirements.txt
 jupyter nbconvert --to notebook --execute notebook/superstore_pipeline.ipynb --output-dir /tmp/superstore-run
 ```
 
-Run both from the repository root. The second executes all 43 cells and writes the three outputs in place. A re-run rewrites the nine chart files in place: the pixels match the committed copies, but the PNG bytes can differ with the installed matplotlib version, so `git status` may list them as modified. Nothing else changes; the cleaned CSV and the KPI report come out byte-identical. `xlrd` reads the `.xls` workbook and SciPy does the skewness and kurtosis step; both are in `requirements.txt`. The dashboard is a separate artifact: open `dashboard/dashboard.xlsx` in Excel and use the slicers.
+Run both from the repository root. The second executes all 43 cells and writes the three outputs in place. A re-run rewrites the nine chart files in place, and the notebook saves them without matplotlib's version stamp, so a run with the same matplotlib rendering reproduces the committed files byte for byte and `git status` stays clean. The cleaned CSV and the KPI report come out byte-identical too. `xlrd` reads the `.xls` workbook and SciPy does the skewness and kurtosis step; both are in `requirements.txt`. The dashboard is a separate artifact: open `dashboard/dashboard.xlsx` in Excel and use the slicers.
 
 ## Limitations
 
