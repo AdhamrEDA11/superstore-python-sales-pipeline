@@ -31,6 +31,7 @@ images/00-analysis-and-design.png        the cover of the Analysis & Design docu
 docs/analysis-and-design.pdf             the Analysis & Design document, 34 pages
 images/00-cover.png                      the cover of the case study
 notebook/superstore_pipeline.ipynb       the pipeline, 43 cells, outputs saved
+requirements.txt                         the packages the notebook imports
 data/Sample - Superstore 2019.xls        the source workbook, sheets Orders, People and Returns
 data/cleaned_superstore_data.csv         the export the notebook writes, 9,994 rows, 24 columns
 dashboard/dashboard.xlsx                 the Excel dashboard: 6 charts, 4 slicers, 12 pivot tables
@@ -48,7 +49,7 @@ images/10-excel-dashboard.png            the dashboard as it opens
 docs/case-study.pdf                      the written case study, 12 pages
 ```
 
-Two edits were made to the notebook for publication: the title cell now names the project instead of carrying an internal label, and the data path is relative so the notebook runs from the repository root. The analysis code and every saved output are as they were run.
+Three edits were made to the notebook for publication: the title cell now names the project instead of carrying an internal label, the data path resolves from the repository root so the notebook runs from the root or from `notebook/`, and the cleaned CSV, the nine charts and the KPI report are written to `data/`, `images/` and `dashboard/`, where the committed copies sit. The analysis code and every saved output are as they were run.
 
 ## The question
 
@@ -112,7 +113,14 @@ These figures are computed from the source `Orders` sheet, so they describe the 
 
 ## Reproducing it
 
-The notebook expects the workbook at `data/Sample - Superstore 2019.xls` and reads its `Orders` sheet. It creates `exports/` and `exports/visuals/` beside itself and writes the cleaned CSV, the KPI report and the nine charts there. `xlrd` is needed to read the `.xls` format, and SciPy for the skewness and kurtosis step. The dashboard is a separate artifact: open `dashboard/dashboard.xlsx` in Excel and use the slicers.
+The notebook reads `data/Sample - Superstore 2019.xls` and its `Orders` sheet. It writes the cleaned CSV to `data/cleaned_superstore_data.csv`, the nine charts to `images/` and the KPI report to `dashboard/kpi-summary.txt`, which are the paths the committed copies sit at. Paths resolve from the repository root, so the notebook runs from the root or from `notebook/`.
+
+```
+pip install -r requirements.txt
+jupyter nbconvert --to notebook --execute notebook/superstore_pipeline.ipynb --output-dir /tmp/superstore-run
+```
+
+Run both from the repository root. The second executes all 43 cells and writes the three outputs in place. `xlrd` reads the `.xls` workbook and SciPy does the skewness and kurtosis step; both are in `requirements.txt`. The dashboard is a separate artifact: open `dashboard/dashboard.xlsx` in Excel and use the slicers.
 
 ## Limitations
 
