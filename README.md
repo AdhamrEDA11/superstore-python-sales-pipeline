@@ -94,7 +94,7 @@ These figures are computed from the source `Orders` sheet, so they describe the 
 
 **Technology earns the most and Furniture barely earns anything.** Technology is $836,154.03 of sales (36.4%) at a 17.40% margin, Office Supplies $719,047.03 (31.3%) at 17.04%, and Furniture $741,999.80 (32.3%) at 2.49%.
 
-**Three sub-categories lose money and five carry the profit.** Tables lose $17,725.48, Bookcases $3,472.56 and Supplies $1,189.10. The earners are Copiers ($55,617.82), Phones ($44,515.73), Accessories ($41,936.64), Paper ($34,053.57) and Binders ($30,221.76).
+**Three sub-categories lose money on the source sheet and five carry the profit.** Tables lose $17,725.48, Bookcases $3,472.56 and Supplies $1,189.10. On the capped frame Tables is the only one in the red, at $1,111.59. The earners are Copiers ($55,617.82), Phones ($44,515.73), Accessories ($41,936.64), Paper ($34,053.57) and Binders ($30,221.76).
 
 **Discount is the clearest driver of loss.** Average profit per line falls from $66.90 at no discount and $96.06 at up to 10%, to $24.74 at 10 to 20%, then below zero: -$45.68 at 20 to 30%, -$109.22 at 30 to 40% and -$298.70 at 40 to 50%. 1,871 of the 9,994 lines (18.7%) carry negative profit.
 
