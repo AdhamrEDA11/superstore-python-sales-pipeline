@@ -135,3 +135,7 @@ Every figure in this file is either printed by the notebook in its saved outputs
 ---
 
 Adham Reda · data analyst · Python, pandas, Matplotlib, Excel
+
+---
+
+Code in this repository is [MIT licensed](LICENSE). The written documents and images are © 2026 Adham Reda.
