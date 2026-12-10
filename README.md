@@ -49,7 +49,7 @@ images/10-excel-dashboard.png            the dashboard as it opens
 docs/case-study.pdf                      the written case study, 12 pages
 ```
 
-Three edits were made to the notebook for publication: the title cell now names the project instead of carrying an internal label, the data path resolves from the repository root so the notebook runs from the root or from `notebook/`, and the cleaned CSV, the nine charts and the KPI report are written to `data/`, `images/` and `dashboard/`, where the committed copies sit. The analysis code and every saved output are as they were run.
+Four edits were made to the notebook for publication: the title cell now names the project instead of carrying an internal label, the data path resolves from the repository root so the notebook runs from the root or from `notebook/`, the cleaned CSV, the nine charts and the KPI report are written to `data/`, `images/` and `dashboard/`, where the committed copies sit, and the sample rows printed by the first `df_raw.head()` were cleared from the saved output, so the notebook does not republish customer rows. The analysis code is unchanged, and every other saved output is as it was run.
 
 ## The question
 
