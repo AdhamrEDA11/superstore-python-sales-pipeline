@@ -138,4 +138,4 @@ Adham Reda · data analyst · Python, pandas, Matplotlib, Excel
 
 ---
 
-Code in this repository is [MIT licensed](LICENSE). The written documents and images are © 2026 Adham Reda.
+Code in this repository is [MIT licensed](LICENSE). The written documents and images are © 2026 Adham Reda. The dataset is not covered by the MIT licence; see The data above.
