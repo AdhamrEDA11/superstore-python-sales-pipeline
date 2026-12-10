@@ -10,6 +10,18 @@
 
 **[Read the case study (PDF)](docs/case-study.pdf)** · 12 pages, with the pipeline, the numbers and the limits
 
+![The Excel dashboard over the same 9,994 rows: four slicers, twelve pivot tables, six charts.](images/10-excel-dashboard.png)
+
+*The Excel dashboard over the same 9,994 rows: four slicers, twelve pivot tables, six charts.*
+
+**The question.** What is in these 9,994 order lines, and what does the cleaning step cost?
+
+**What it found.**
+- Discount is the clearest driver of loss: average profit per line falls from $66.90 at no discount to -$298.70 at 40-50%, and 1,871 of the 9,994 lines (18.7%) carry negative profit.
+- Technology is $836,154.03 of sales at a 17.40% margin, while Furniture is $741,999.80 at 2.49% and Tables alone loses $17,725.48.
+
+**Running it.** Python 3, then `pip install -r requirements.txt` and open `notebook/superstore_pipeline.ipynb`, which runs top to bottom; the dashboard workbook is `dashboard/dashboard.xlsx`.
+
 ## At a glance
 
 | | |
